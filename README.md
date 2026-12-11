@@ -4,27 +4,21 @@
 
 ## 下载
 
-| 文件 | 说明 |
-| --- | --- |
-| `注册机.exe` | 原生程序，双击运行，无需安装任何运行时 |
-| `注册机.ps1` | PowerShell 脚本，Windows 10/11 自带运行环境 |
+前往 [Releases](https://github.com/xyz18950377305/NBLabCrack/releases) 下载最新版本。
 
-下载地址：
-
-```
-<!-- DOWNLOAD_URL_EXE -->
-<!-- DOWNLOAD_URL_PS1 -->
-```
+| 文件               | 说明                                 |
+| ---------------- | ---------------------------------- |
+| `NBLabCrack.exe` | 原生程序，双击运行，无需安装任何运行时                |
+| `NBLabCrack.ps1` | PowerShell 脚本，Windows 10/11 自带运行环境 |
 
 在线运行（无需下载文件，直接在终端执行）：
 
 ```
-powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process powershell -Verb RunAs -WindowStyle Hidden -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-Command','iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing \'<!-- DOWNLOAD_URL_PS1_ONLINE -->\').Content).TrimStart([char]0xFEFF))')"
+powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process powershell -Verb RunAs -WindowStyle Hidden -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-Command','iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing \'https://raw.githubusercontent.com/xyz18950377305/NBLabCrack/refs/heads/main/powershell/NBLabCrack.ps1\').Content).TrimStart([char]0xFEFF))')"
 ```
 
 该方式不落盘，直接在内存中执行，并以管理员身份启动。
 可能被安全软件拦截，按提示放行即可。
-CMD、PowerShell 窗口与 Win+R 运行框均可执行。
 
 ## 系统要求
 
@@ -33,7 +27,7 @@ CMD、PowerShell 窗口与 Win+R 运行框均可执行。
 
 ## 使用方法
 
-1. 运行 `注册机.exe`；或右键 `注册机.ps1`，选择「使用 PowerShell 运行」。若执行策略拦截，在 PowerShell 中执行 `powershell -ExecutionPolicy Bypass -File .\注册机.ps1`
+1. 运行 `NBLabCrack.exe`；或右键 `NBLabCrack.ps1`，选择「使用 PowerShell 运行」。若执行策略拦截，在 PowerShell 中执行 `powershell -ExecutionPolicy Bypass -File .\NBLabCrack.ps1`
 2. 等待「设备 UUID」与「设备指纹」自动读取完成
 3. 设置有效天数（1–9999），点击「生成激活码」
 4. 切到「联网阻断」页，点击「开启阻断」，让客户端无法访问激活校验域名
@@ -79,15 +73,15 @@ D(4) + DD(4) + S(4) + C(4)     共 16 位
 
 ## 学科
 
-| 学科 | pid | S 段（`md5ascii4(pid)`） |
-| --- | --- | --- |
-| 初中物理 | `CZWlTE4lVgz9` | `5756` |
-| 高中物理 | `GZWLcJQXfD9W` | `5099` |
-| 初中化学 | `CZHXNDZHTa75` | `1005` |
-| 高中化学 | `GZHXXV8IClkO` | `5748` |
-| 初中生物 | `JuFhE84jRhEh` | `5197` |
-| 高中生物 | `EjEViMk33jNr` | `5199` |
-| 小学科学 | `iwjngieNGEAiEI2` | `1015` |
+| 学科   | pid               | S 段（`md5ascii4(pid)`） |
+| ---- | ----------------- | --------------------- |
+| 初中物理 | `CZWlTE4lVgz9`    | `5756`                |
+| 高中物理 | `GZWLcJQXfD9W`    | `5099`                |
+| 初中化学 | `CZHXNDZHTa75`    | `1005`                |
+| 高中化学 | `GZHXXV8IClkO`    | `5748`                |
+| 初中生物 | `JuFhE84jRhEh`    | `5197`                |
+| 高中生物 | `EjEViMk33jNr`    | `5199`                |
+| 小学科学 | `iwjngieNGEAiEI2` | `1015`                |
 
 ## 输出顺序
 
@@ -115,21 +109,19 @@ D(4) + DD(4) + S(4) + C(4)     共 16 位
 ## 目录
 
 ```
-LICENSE          MIT 许可证
-
 win32\          原生 Win32 版本
   main.c          源码
   编译.bat        构建脚本
-  注册机.exe       交付文件
+  NBLabCrack.exe  交付文件
   res.rc          版本资源
-  app.manifest    DPI 感知与权限声明
+  app.manifest    清单
 
-powershell\     PowerShell 版本（WinForms）
-  注册机.ps1      交付文件
+powershell\     PowerShell 版本
+  NBLabCrack.ps1      源码/交付文件
 
 docs\           说明文档
-  逆向说明.md     客户端机制
-  注册机实现.md   注册机结构与实现
+  逆向说明.md
+  注册机实现.md
 
 tools\          辅助脚本
   Unpacker.js     .nbres 解包
