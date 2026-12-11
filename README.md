@@ -18,6 +18,7 @@ powershell -NoP -Ep Bypass -C "saps powershell -Verb RunAs -Ar 'iex((iwr https:/
 ```
 
 > 该方式不落盘，直接在内存中执行，并以管理员身份启动。
+> 
 > 可能被安全软件拦截，按提示放行即可。
 
 ## 系统要求
@@ -35,6 +36,7 @@ powershell -NoP -Ep Bypass -C "saps powershell -Verb RunAs -Ar 'iex((iwr https:/
 6. 激活完成后，重新连上网络即可正常使用
 
 > **注意**：重新联网不等于解除阻断，不可关闭「联网阻断」页里的阻断，需一直保持开启。
+> 
 > 一旦解除，客户端联网时会向服务器校验激活状态，服务器返回的结果会使客户端将本地激活记录清除，激活随之失效。
 
 ## 联网阻断
