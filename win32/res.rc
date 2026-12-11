@@ -1,0 +1,39 @@
+#pragma code_page(936)
+#include <windows.h>
+
+/* 1 = CREATEPROCESS_MANIFEST_RESOURCE_ID，24 = RT_MANIFEST */
+1 24 "app.manifest"
+
+/*
+ * 版本资源。
+ * 仅包含属性页需要显示的字段：文件说明、文件版本、产品名称、产品版本、版权。
+ * FILEVERSION / PRODUCTVERSION 为二进制四段版本号，须与下方同名字符串一致。
+ */
+1 VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEFLAGSMASK   0x3fL
+FILEFLAGS       0x0L
+FILEOS          0x40004L
+FILETYPE        0x1L
+FILESUBTYPE     0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        /* 0x0804 = 简体中文，0x04B0 = Unicode */
+        BLOCK "080404b0"
+        BEGIN
+            VALUE "FileDescription",  "NB 实验室 · 注册机"
+            VALUE "FileVersion",      "1.0.0.0"
+            VALUE "ProductName",      "NB 实验室 · 注册机"
+            VALUE "ProductVersion",   "1.0.0.0"
+            VALUE "LegalCopyright",   "小宇"
+            VALUE "InternalName",     "NBLabCrack"
+            VALUE "OriginalFilename", "NBLabCrack.exe"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x804, 1200
+    END
+END
