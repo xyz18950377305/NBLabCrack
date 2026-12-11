@@ -16,14 +16,15 @@
 <!-- DOWNLOAD_URL_PS1 -->
 ```
 
-在线运行（不下载文件，直接在终端执行）：
+在线运行（无需下载文件，直接在终端执行）：
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process powershell -Verb RunAs -WindowStyle Hidden -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-WindowStyle','Hidden','-Command','iex ([Text.Encoding]::UTF8.GetString((iwr -UseBasicParsing \'<!-- DOWNLOAD_URL_PS1_ONLINE -->\').Content).TrimStart([char]0xFEFF))')"
 ```
 
 该方式不落盘，直接在内存中执行，并以管理员身份启动。
-首次运行可能被安全软件拦截，按提示放行即可。CMD、PowerShell 窗口与 Win+R 运行框均可执行。
+可能被安全软件拦截，按提示放行即可。
+CMD、PowerShell 窗口与 Win+R 运行框均可执行。
 
 ## 系统要求
 
@@ -35,9 +36,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "Start-Process powershell
 1. 运行 `注册机.exe`；或右键 `注册机.ps1`，选择「使用 PowerShell 运行」。若执行策略拦截，在 PowerShell 中执行 `powershell -ExecutionPolicy Bypass -File .\注册机.ps1`
 2. 等待「设备 UUID」与「设备指纹」自动读取完成
 3. 设置有效天数（1–9999），点击「生成激活码」
-4. 打开对应的 NB 实验室客户端，进入激活页面，先在客户端界面上禁用网络连接后再粘贴激活码
-5. 粘贴对应学科的激活码，完成激活
-6. 激活完成后可恢复联网
+4. 切到「联网阻断」页，点击「开启阻断」，让客户端无法访问激活校验域名
+5. 打开对应的 NB 实验室客户端，断开网络连接后进入激活页面，粘贴对应学科的激活码，完成激活
+6. 激活完成后，重新连上网络即可正常使用
+
+> **注意**：重新联网不等于解除阻断，不可关闭「联网阻断」页里的阻断，需一直保持开启。
+> 一旦解除，客户端联网时会向服务器校验激活状态，服务器返回的结果会使客户端将本地激活记录清除，激活随之失效。
 
 ## 联网阻断
 
@@ -51,7 +55,6 @@ activate-offline.noteach.com.cn
 ```
 
 「联网阻断」页把这些域名在 hosts 文件中指向 `0.0.0.1`，使校验请求无法到达服务端。
-阻断段以 `# NBLAB-ACTIVATION-BLOCK-START` 与 `# NBLAB-ACTIVATION-BLOCK-END` 标记，关闭阻断时只删除该段，其余内容不受影响。
 
 登录、实验数据、课件、软件更新使用其它域名，不受阻断影响。
 
@@ -142,8 +145,7 @@ cd win32
 编译.bat
 ```
 
-脚本顶部的 `MSYS` 变量指向 `gcc.exe` 所在目录，默认 `D:\msys64\ucrt64\bin`，路径不同时修改该行。
-输出 `NBLabCrack.exe`，改名为 `注册机.exe`。
+脚本顶部的 `MSYS` 变量需指向 `gcc.exe` 所在目录，默认为 `D:\msys64\ucrt64\bin`。
 
 ## 适用版本
 
